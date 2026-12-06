@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <title>YConnect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><h1>YConnect<span>.</span></h1><p>CONNECT · CREATE · SHARE</p></div>
+    <button class="icon-btn" id="searchToggle" aria-label="Search">⌕</button>
+  </header>
+
+  <main>
+    <section id="searchPanel" class="panel hidden">
+      <input id="searchInput" placeholder="Search people or posts..." autocomplete="off">
+    </section>
+
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR COMMUNITY</p><h2>What's happening?</h2><p class="muted">Share your world with your circle.</p></div>
+      <div class="avatar big">Y</div>
+    </section>
+
+    <section class="stories">
+      <h3>QUICK CONNECT</h3>
+      <div class="story-row">
+        <div class="story"><div class="story-ring"><span>Y</span></div><small>You</small></div>
+        <div class="story"><div class="story-ring"><span>A</span></div><small>Aarav</small></div>
+        <div class="story"><div class="story-ring"><span>M</span></div><small>Mira</small></div>
+        <div class="story"><div class="story-ring"><span>R</span></div><small>Rohan</small></div>
+      </div>
+    </section>
+
+    <section class="feed-head"><h2>Latest feed</h2><span class="live-dot">● LIVE DEMO</span></section>
+    <section id="feed" class="feed" aria-live="polite"></section>
+  </main>
+
+  <button class="compose-fab" id="openComposer" aria-label="Create post">＋</button>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home"><b>⌂</b><small>Home</small></button>
+    <button class="nav-item" data-tab="explore"><b>⌕</b><small>Explore</small></button>
+    <button class="nav-item" id="navCreate"><b>＋</b><small>Create</small></button>
+    <button class="nav-item" data-tab="chat"><b>▢</b><small>Chats</small></button>
+    <button class="nav-item" data-tab="profile"><b>◎</b><small>Profile</small></button>
+  </nav>
+
+  <dialog id="composer">
+    <form method="dialog" id="postForm">
+      <div class="dialog-head"><h2>Create a post</h2><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+      <textarea id="caption" maxlength="500" placeholder="What's on your mind?" required></textarea>
+      <div class="dialog-actions"><span class="muted">Up to 500 characters</span><button class="primary-btn" id="publishBtn" value="default">Publish</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
